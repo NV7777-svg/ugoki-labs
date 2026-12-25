@@ -1,0 +1,102 @@
+:root {
+  --motion-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-quick: 220ms;
+  --motion-enter: 560ms;
+}
+.motion-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 30;
+  pointer-events: none;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  opacity: 0;
+}
+html.motion-enhanced .motion-progress { opacity: 1; }
+.hero > .demo {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid #303238;
+  box-shadow: 0 18px 48px #11131717;
+}
+.hero-backplate {
+  position: absolute;
+  z-index: -1;
+  inset: 9px -9px -9px 9px;
+  pointer-events: none;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  opacity: .48;
+}
+.hero .studio-label { letter-spacing: -.025em; }
+.hero .visual-top { padding-bottom: 12px; }
+.hero .hero-visual { position: relative; }
+.hero .visual-bottom { gap: 12px; }
+.step {
+  position: relative;
+  padding-left: 20px;
+  border-left: 1px solid #3b3d42;
+}
+.step::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -2px;
+  width: 3px;
+  background: var(--accent);
+  transform: scaleY(.08);
+  transform-origin: center;
+  opacity: .55;
+  transition: transform 420ms var(--motion-ease), opacity 420ms var(--motion-ease);
+}
+.step.is-current::before { transform: scaleY(1); opacity: 1; }
+.step.is-current h3 { color: var(--accent); }
+.storyChart .plot i { transition: opacity 420ms var(--motion-ease); }
+.example-teaser, .recipe-card, .kits article { position: relative; }
+.example-teaser { overflow: hidden; }
+.example-teaser::after, .recipe-card::after {
+  position: absolute;
+  content: "";
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 360ms var(--motion-ease), opacity 220ms var(--motion-ease);
+}
+.motion-enhanced :is(.top nav a, #sheet nav a, .actions a, button, .btn, .primary, .outline),
+.motion-enhanced :is(.study .artboard,.example-teaser img,.kits article .template-image) {
+  transition: transform var(--motion-quick) var(--motion-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .motion-enhanced :is(.top nav a, #sheet nav a, .actions a, button, .btn, .primary, .outline):hover:not(:disabled),
+  .motion-enhanced .study:hover .artboard,
+  .motion-enhanced .example-teaser:hover img,
+  .motion-enhanced .kits article a:hover .template-image {
+    transform: scale(1.02);
+  }
+  .motion-enhanced :is(.example-teaser, .recipe-card):hover::after { transform: scaleX(1); opacity: 1; }
+}
+.motion-enhanced :is(.top nav a, #sheet nav a, .actions a, button, .btn, .primary, .outline):active:not(:disabled),
+.motion-enhanced .study:active .artboard,
+.motion-enhanced .example-teaser:active img { transform: scale(.98); }
+.motion-enhanced dialog[open]::backdrop { animation: ugoki-backdrop 260ms var(--motion-ease) both; }
+@keyframes ugoki-backdrop { from { opacity: 0; } to { opacity: 1; } }
+@media(max-width:920px) { .hero-backplate { inset: 5px -5px -5px 5px; } }
+@media(max-width:540px) {
+  .hero-backplate { inset: 4px -4px -4px 4px; }
+  .step { padding-left: 14px; }
+}
+.motion-off .motion-progress { display: none; }
+.motion-off .hero-backplate { transform:none !important; }
+.motion-off :is(.top nav a,#sheet nav a,.actions a,button,.btn,.primary,.outline,.artboard,.template-image,.example-teaser img) { transform:none !important; }
+@media(prefers-reduced-motion:reduce) {
+  .motion-progress { display: none; }
+  .hero-backplate { transform: none !important; }
+  :is(.top nav a,#sheet nav a,.actions a,button,.btn,.primary,.outline,.artboard,.template-image,.example-teaser img) { transform:none !important; }
+}

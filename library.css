@@ -1,0 +1,653 @@
+#patternDialog {
+  max-width: min(1240px, calc(100vw - 22px));
+  max-height: 95dvh;
+}
+.config-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.config-head h2 {
+  font-family: Space, sans-serif;
+  font-size: 32px;
+  letter-spacing: -0.05em;
+  line-height: 1.02;
+  margin: 5px 0 8px;
+}
+.config-head p {
+  max-width: 75ch;
+  color: var(--muted);
+}
+.config-head .eyebrow {
+  font-size: 12px;
+}
+.config-badge {
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.config-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(285px, 0.65fr);
+  gap: 22px;
+}
+.config-preview {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.config-tabs {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px;
+  min-height: 52px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.config-tabs button {
+  min-height: 48px;
+  font-size: 14px;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+}
+.config-tabs button[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--ink);
+  font-weight: 700;
+}
+.config-visual {
+  background: #191c21;
+  display: grid;
+  min-height: 340px;
+  grid-template-columns: 1fr;
+}
+.config-visual .pattern-frame {
+  height: 100%;
+  min-height: 340px;
+  border: 0;
+  border-radius: 0;
+}
+.config-visual .pat {
+  width: 80%;
+  max-width: 460px;
+}
+.config-visual .ppt-svg {
+  max-height: 250px;
+}
+.config-visual.compare {
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: #424956;
+}
+.config-visual.compare .pattern-frame {
+  min-height: 290px;
+}
+.config-pane {
+  min-width: 0;
+  background: #191c21;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.config-pane > small {
+  font-size: 12px;
+  color: #c4cbd4;
+  padding: 10px 14px;
+}
+.config-pane .pattern-frame {
+  flex: 1;
+}
+.config-codeview {
+  margin: 0;
+  background: #111317;
+  color: #d8dde4;
+  padding: 18px;
+  white-space: pre-wrap;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  min-height: 340px;
+  max-height: 460px;
+  font-size: 12px;
+  line-height: 1.55;
+}
+.config-bottom {
+  padding: 10px 12px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  border-top: 1px solid var(--line);
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+.config-controls {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #f7f5f1;
+  padding: 17px;
+  min-width: 0;
+}
+.config-controls h3 {
+  font-family: Space, sans-serif;
+  font-size: 24px;
+  letter-spacing: -0.04em;
+  margin-bottom: 12px;
+}
+.config-controls label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  margin: 12px 0 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.config-controls output {
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--muted);
+}
+.config-controls input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+  min-height: 36px;
+}
+.config-controls select,
+.config-controls input[type="text"],
+.config-controls input[type="number"] {
+  background: #fff;
+  min-height: 44px;
+  width: 100%;
+  border: 1px solid #bcb9b3;
+  padding: 7px 10px;
+  border-radius: 3px;
+  font: inherit;
+  font-size: 14px;
+}
+.config-color {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.config-color input[type="color"] {
+  width: 44px;
+  height: 44px;
+  background: white;
+  border: 1px solid #bcb9b3;
+  border-radius: 3px;
+}
+.config-color button {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+.config-color button:before {
+  content: "";
+  width: 24px;
+  height: 24px;
+  background: var(--swatch);
+  border-radius: 3px;
+  border: 1px solid #0002;
+}
+.config-numrow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.config-hint {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+  margin-top: 8px;
+}
+.config-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.config-actions .primary {
+  flex: 1;
+  min-width: 115px;
+}
+.config-actions .outline {
+  flex: 1;
+}
+.config-docs {
+  border-top: 1px solid var(--line);
+  margin-top: 22px;
+  padding-top: 14px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 14px;
+}
+.config-docs a {
+  text-decoration: underline;
+  color: var(--accent);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.config-static .pat * {
+  animation: none !important;
+  transition: none !important;
+}
+.config-static [data-count] {
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 720px) {
+  .config-visual.compare {
+    grid-template-columns: 1fr;
+  }
+  .config-visual.compare .pattern-frame {
+    min-height: 190px;
+  }
+  .config-visual.compare .config-pane > small {
+    padding-bottom: 3px;
+  }
+  .config-visual.compare .pattern-frame .pat {
+    max-width: 290px;
+  }
+}
+.report-context {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #4a535c;
+  background: #192129;
+  color: #eeede8;
+  display: grid;
+  gap: 10px;
+  font:
+    14px Inter,
+    Arial,
+    sans-serif;
+  box-sizing: border-box;
+}
+.report-context header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid #414950;
+  padding-bottom: 10px;
+}
+.report-context header div {
+  display: grid;
+  gap: 4px;
+}
+.report-context header strong {
+  font-size: 16px;
+}
+.report-context header small,
+.report-context header span,
+.context-kpis small,
+.context-feature > small,
+.context-foot {
+  color: #b9c3cc;
+  font-size: 12px;
+}
+.context-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.context-kpis div {
+  display: grid;
+  gap: 5px;
+  border: 1px solid #46505c;
+  padding: 8px;
+  min-width: 0;
+}
+.context-kpis b {
+  font-size: 12px;
+}
+.context-feature {
+  border: 1px solid #46505c;
+  padding: 10px;
+  min-width: 0;
+}
+.context-feature .pattern-frame {
+  margin-top: 8px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.context-foot {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.config-visual .context-feature .pattern-frame {
+  height: auto;
+  min-height: 220px;
+}
+.report-context .context-feature {
+  overflow: hidden;
+}
+.report-context .context-feature .pat {
+  max-width: 100%;
+}
+.catalog-try {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  margin: 0 16px 12px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.validation-scroll:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+.catalogue {
+  display: grid;
+  grid-template-columns: 1fr 4fr;
+  gap: 32px;
+  margin-bottom: 64px;
+}
+#options,
+#options label {
+  display: grid;
+  gap: 8px;
+}
+#options {
+  gap: 24px;
+}
+#side {
+  position: sticky;
+  top: 24px;
+  align-self: start;
+  max-height: 92vh;
+  overflow: auto;
+  padding: 4px;
+}
+.search {
+  padding: 16px 0 32px;
+}
+#q {
+  flex: 1;
+  max-width: 480px;
+}
+#filters {
+  display: none;
+}
+#patternGrid {
+  margin: 0;
+}
+#drawer {
+  margin: auto 0 0;
+  width: 100%;
+  max-width: none;
+  padding: 24px;
+}
+#drawer button {
+  margin-bottom: 16px;
+}
+.config-controls button,
+.config-tabs button,
+.config-docs a,
+.config-actions button,
+.config-bottom button {
+  min-height: 44px;
+  font-size: 14px;
+}
+.config-color button {
+  min-width: 44px;
+  background: var(--swatch);
+}
+.config-color button[aria-pressed="true"] {
+  outline: 2px solid var(--ink);
+}
+.config-actions,
+.config-docs,
+.config-tabs,
+.config-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.config-controls select {
+  width: 100%;
+}
+#patternDialog .config-preview {
+  background: var(--ink);
+  color: white;
+}
+#patternDialog .config-tabs button {
+  color: white;
+  background: transparent;
+}
+#patternDialog .config-tabs button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--ink);
+}
+#patternDialog .config-visual {
+  overflow: auto;
+}
+@media (max-width: 960px) {
+  .catalogue {
+    grid-template-columns: 1fr 3fr;
+  }
+  .config-layout {
+    grid-template-columns: 1fr;
+  }
+  .config-preview {
+    position: static;
+  }
+}
+@media (max-width: 740px) {
+  .catalogue {
+    display: block;
+  }
+  #filters {
+    display: flex;
+  }
+  #side {
+    display: none;
+  }
+  #count {
+    width: 100%;
+  }
+  .cards {
+    grid-template-columns: 1fr;
+  }
+  .config-head,
+  .config-bottom {
+    flex-wrap: wrap;
+  }
+  .config-preview,
+  .config-controls {
+    padding: 12px;
+  }
+  .config-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .config-tabs button {
+    padding: 4px;
+  }
+  .config-visual .pattern-frame {
+    min-height: 180px;
+  }
+  .context-kpis strong {
+    font-size: 12px;
+  }
+  .report-context {
+    padding: 8px;
+  }
+}
+.config-head {
+  flex-wrap: wrap;
+}
+#patternDialog .config-tabs {
+  background: var(--ink);
+  padding: 8px;
+}
+#patternDialog .config-bottom {
+  color: white;
+}
+#patternDialog .config-controls label {
+  font-size: 14px;
+}
+#patternDialog .config-controls button {
+  min-width: 44px;
+}
+#patternDialog .config-actions button {
+  padding: 8px;
+}
+#patternDialog .config-docs {
+  align-items: center;
+}
+.config-preview :focus-visible {
+  outline-color: var(--accent);
+}
+#patternDialog .config-hint {
+  font-size: 14px;
+  color: var(--gray);
+}
+
+.results-bar {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+#activeFilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#activeFilters button {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: start;
+  background: white;
+}
+.study-result {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.study-result .study small {
+  min-height: 2.6em;
+  line-height: 1.3;
+}
+.study-result .study-replay {
+  align-self: flex-start;
+  margin-top: auto;
+}
+.study-verification {
+  margin: 0 0 16px;
+}
+.study-verification summary {
+  font-weight: 700;
+}
+.config-head {
+  margin-bottom: 8px;
+}
+.study-panels {
+  display: none;
+}
+.study-export {
+  margin-top: 16px;
+}
+@media (min-width: 961px) {
+  .config-preview {
+    position: sticky;
+    top: 0;
+    align-self: start;
+  }
+}
+@media (max-width: 740px) {
+  .search {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 3;
+    background: var(--paper);
+    padding-block: 8px;
+    margin-bottom: 8px;
+    gap: 8px;
+  }
+  #q {
+    min-width: 0;
+    max-width: none;
+  }
+  #patternDialog {
+    inset: 0;
+    margin: 0;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    border-radius: 0;
+    padding: calc(12px + env(safe-area-inset-top, 0px))
+      max(12px, env(safe-area-inset-right, 0px))
+      0 max(12px, env(safe-area-inset-left, 0px));
+  }
+  #patternDialog .dialog-top {
+    margin-bottom: 12px;
+  }
+  #patternDialog .close {
+    min-width: 44px;
+  }
+  .study-panels {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .study-panels button {
+    padding-inline: 4px;
+  }
+  #patternDialog[data-panel="settings"] .config-preview,
+  #patternDialog:not([data-panel="settings"]) .config-controls,
+  #patternDialog[data-panel="code"] :is(.config-tabs, .config-bottom),
+  #patternDialog [data-config-view="source"] {
+    display: none;
+  }
+  .config-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #patternDialog :is(input, select) {
+    font-size: 16px;
+  }
+  .study-export {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    padding-block: 8px max(8px, env(safe-area-inset-bottom, 0px));
+    background: var(--paper);
+    border-top: 1px solid var(--line);
+  }
+  #patternDialog:has(input:is([type="text"], [type="number"]):focus) .study-export {
+    position: static;
+  }
+  .study-export .primary {
+    flex: 1;
+  }
+}
+
+@media (max-width: 740px) and (prefers-reduced-motion: no-preference) {
+  :root:not(.motion-off) #patternDialog[data-panel="settings"] .config-controls,
+  :root:not(.motion-off) #patternDialog[data-panel="preview"] #configVisual,
+  :root:not(.motion-off) #patternDialog[data-panel="code"] .config-codeview {
+    animation: study-panel-enter 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+@keyframes study-panel-enter {
+  from { opacity: 0.55; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
