@@ -1,5 +1,9 @@
 # UGOKI Labs
 
+**Live demo:** [nv7777-svg.github.io/ugoki-labs](https://nv7777-svg.github.io/ugoki-labs/)
+
+[![UGOKI Labs homepage: motion design for Power BI storytelling](assets/home.png)](https://nv7777-svg.github.io/ugoki-labs/)
+
 An independent motion-design and business intelligence portfolio by Vince Nguyen. Explore browser-based motion studies, implementation examples, Power BI templates and PowerPoint demonstrations.
 
 ## Hosting
