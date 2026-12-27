@@ -1,0 +1,33 @@
+name: UGOKI release QA
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python qa/check.py
+      - run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - name: Serve and exercise the production base path
+        shell: bash
+        run: |
+          python -m http.server 8000 --bind 127.0.0.1 --directory "$(dirname "$GITHUB_WORKSPACE")" &
+          trap 'kill $!' EXIT
+          for i in {1..20}; do
+            if curl -fsS http://127.0.0.1:8000/ugoki-labs/ >/dev/null; then break; fi
+            sleep 1
+          done
+          python qa/browser.py http://127.0.0.1:8000/ugoki-labs/

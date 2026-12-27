@@ -69,6 +69,8 @@ From the live homepage and the [compatibility notes](https://nv7777-svg.github.i
 
 Testing was recorded in Power BI Desktop 2.157.879.0 on Windows with HTML Content Secure 2.0.0.0. Service, Mobile, and export remain untested. Value Shift and Synchronized Ring show final digits immediately in Desktop; counting requires browser scripts, which Secure strips.
 
+[Compatibility and release QA record](qa/COMPATIBILITY.md) · [Automated checks](https://github.com/NV7777-svg/ugoki-labs/actions)
+
 ## Repository structure
 
 Static files for GitHub Pages. No build step and no API keys.
